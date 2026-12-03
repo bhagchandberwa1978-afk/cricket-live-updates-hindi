@@ -64,7 +64,32 @@ hr{border:0;border-top:1px solid rgba(232,184,74,.25);margin:24px 0 16px}
     <div class="card"><i>🔥</i><b>Exclusive<br>Content</b></div>
   </div>
 
-  <a class="cta" href="https://t.me/+eS2aSe6bGKZjMTE1" rel="noopener" onclick="fbq('track','Lead');">JOIN TELEGRAM NOW</a>
+  <a class="cta" id="joinBtn" href="https://t.me/+eS2aSe6bGKZjMTE1" rel="noopener">JOIN TELEGRAM NOW</a>
+  <script>
+  (function(){
+    var WEB='https://t.me/+eS2aSe6bGKZjMTE1', APP='tg://join?invite=eS2aSe6bGKZjMTE1';
+    var btn=document.getElementById('joinBtn');
+    function sendLeadOnce(){
+      var sent=false;
+      try{ sent=localStorage.getItem('tg_lead_sent')==='1'; }catch(e){}
+      if(!sent){
+        try{ fbq('track','Lead'); }catch(e){}
+        try{ localStorage.setItem('tg_lead_sent','1'); }catch(e){}
+      }
+    }
+    btn.addEventListener('click',function(ev){
+      sendLeadOnce();
+      if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'')){
+        ev.preventDefault();
+        var start=Date.now();
+        window.location.href=APP;
+        setTimeout(function(){
+          if(!document.hidden && Date.now()-start<3000){ window.location.href=WEB; }
+        },1200);
+      }
+    });
+  })();
+  </script>
   <p class="note">Free to join • Stay connected to the action.</p>
 
   <hr>
